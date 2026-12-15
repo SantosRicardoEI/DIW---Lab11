@@ -1,6 +1,11 @@
 import { TITLE, DESCRIPTION } from '@/config/strings'
 import Link from 'next/link'
 import ProductCarousel from '@/components/Product/ProductCaroussel'
+import { Metadata } from 'next'
+
+export const metadata: Metadata = {
+    title: "Home | DEISI Shop"
+}
 
 export default function Home() {
     return (

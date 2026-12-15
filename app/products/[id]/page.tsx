@@ -7,6 +7,7 @@ import useSWR from 'swr'
 import { BASE_URL, PRODUCT_ENDPOINT } from '@/config/urls'
 import { Product } from '@/models/interface'
 import ProductDetail from '@/components/Product/ProductDetail'
+import {useEffect} from 'react'
 
 export default function Page() {
 
@@ -14,6 +15,12 @@ export default function Page() {
 
     const { data: product, error, isLoading } =
         useSWR<Product>(BASE_URL + PRODUCT_ENDPOINT + id, fetcher)
+
+    useEffect(() => {
+        document.title = product
+            ? `${product.title} | DEISI Shop`
+            : "Product | DEISI Shop"
+    }, [product])
 
     // Render errors
     if (error) return <p>Error getting data.</p>

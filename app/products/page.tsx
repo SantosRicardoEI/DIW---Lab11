@@ -40,11 +40,13 @@ export default function Page() {
 
     const allCategories = [all, ...(categories ?? [])]
 
-    // Load cart
+    // On load
     useEffect(() => {
+        document.title = "Products | DEISI Shop"
         setCart(JSON.parse(localStorage.getItem("cart") ?? "[]"))
         setLoaded(true)
     }, [])
+
 
     // Save cart
     useEffect(() => {
