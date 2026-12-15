@@ -5,11 +5,17 @@ import { BASE_URL } from '@/config/urls'
 export default function ProductCard({
     product,
     addToCart,
-    removeFromCart
+    removeFromCart,
+    addToWishList,
+    removeFromWishlist,
+    isWishlisted = false
 }: {
     product: Product,
     addToCart?: (product: Product) => void,
-    removeFromCart?: () => void
+    removeFromCart?: () => void,
+    addToWishList?: (product: Product) => void,
+    removeFromWishlist?: (product: Product) => void,
+    isWishlisted?: boolean
 }) {
     return (
         <article className="h-full bg-card border border-border rounded-xl p-4 shadow-sm hover:shadow-md hover:border-primary transition-all flex flex-col gap-3">
@@ -56,6 +62,23 @@ export default function ProductCard({
                         Remove
                     </button>
                 )}
+
+                {(addToWishList || removeFromWishlist) && (
+                <button
+                    className={`${isWishlisted ? "btn-primary" : "btn-secondary"} px-3 text-lg leading-none`}
+                    onClick={() => {
+                        if (isWishlisted) {
+                            removeFromWishlist?.(product)
+                        } else {
+                            addToWishList?.(product)
+                        }
+                    }}
+                    aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+                    aria-pressed={isWishlisted}
+                >
+                    {isWishlisted ? "♥" : "♡"}
+                </button>
+            )}
 
             </div>
 

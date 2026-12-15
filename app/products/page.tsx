@@ -8,6 +8,7 @@ import { Product, Category } from '@/models/interface'
 import ProductList from '@/components/Product/ProductList'
 import ProductFilters from '@/components/Product/ProductFilters'
 import Checkout from '@/components/Checkout/Checkout'
+import Wishlist from '@/components/Product/Wishlist'
 
 export default function Page() {
 
@@ -24,14 +25,19 @@ export default function Page() {
         isLoading: categoriesIsLoading
     } = useSWR<Category[]>(BASE_URL + CATEGORIES_ENDPOINT, fetcher)
 
-    // Cart states
+    // Cart & wishlist
     const [cart, setCart] = useState<Product[]>([])
+    const [wishlist, setWishList] = useState<Product[]>([])
     const [loaded, setLoaded] = useState<boolean>(false)
 
     // Filter states
     const [search, setSearch] = useState<string>("")
     const [order, setOrder] = useState<string>("name-cre")
     const [category, setCategory] = useState<string>("All")
+
+    // Tabs
+    const [activeTab, setActiveTab] =
+    useState<"products" | "wishlist" | "checkout">("products")
 
     const all: Category = {
         id: -1,
@@ -44,6 +50,7 @@ export default function Page() {
     useEffect(() => {
         document.title = "Products | DEISI Shop"
         setCart(JSON.parse(localStorage.getItem("cart") ?? "[]"))
+        setWishList(JSON.parse(localStorage.getItem("wishlist") ?? "[]"))
         setLoaded(true)
     }, [])
 
@@ -52,8 +59,9 @@ export default function Page() {
     useEffect(() => {
         if (loaded) {
             localStorage.setItem("cart", JSON.stringify(cart))
+            localStorage.setItem("wishlist", JSON.stringify(wishlist))
         }
-    }, [cart, loaded])
+    }, [cart, wishlist,loaded])
 
     // Render errors
     if (productsError || categoriesError)
@@ -108,22 +116,57 @@ export default function Page() {
         setCart([])
     }
 
+    function addToWishList(newProduct: Product) {
+        if (!wishlist.some(product => product.id === newProduct.id)) {
+            setWishList([...wishlist, newProduct])
+        }
+    }
+
+    function removeFromWishlist(oldProduct: Product) {
+        setWishList(wishlist.filter(product => product.id !== oldProduct.id))
+    }
+
     // Render page
     return (
-        <div className="max-w-7xl mx-auto w-full flex flex-col gap-10">
+    <div className="max-w-7xl mx-auto w-full flex flex-col gap-6">
 
-            {/* Products section */}
+        {/* Navigation */}
+        <nav className="flex flex-wrap gap-2 justify-center">
+
+            <button
+                className={activeTab === "products"
+                    ? "btn-primary"
+                    : "btn-secondary"}
+                onClick={() => setActiveTab("products")}
+            >
+                Products
+            </button>
+
+            <button
+                className={activeTab === "wishlist"
+                    ? "btn-primary"
+                    : "btn-secondary"}
+                onClick={() => setActiveTab("wishlist")}
+            >
+                ♡ Wishlist ({wishlist.length})
+            </button>
+
+            <button
+                className={activeTab === "checkout"
+                    ? "btn-primary"
+                    : "btn-secondary"}
+                onClick={() => setActiveTab("checkout")}
+            >
+                Cart ({cart.length})
+            </button>
+
+        </nav>
+
+        <hr className="border-border" />
+
+        {/* Products */}
+        {activeTab === "products" && (
             <section className="flex flex-col gap-4">
-
-                <div className="flex justify-between items-center">
-
-                    <h2>Products</h2>
-
-                    <a href="#checkout" className="btn-secondary text-sm">
-                        Cart ({cart.length})
-                    </a>
-
-                </div>
 
                 <ProductFilters
                     categories={allCategories}
@@ -147,17 +190,37 @@ export default function Page() {
                     <ProductList
                         products={filtered}
                         addToCart={addToCart}
+                        addToWishList={addToWishList}
+                        removeFromWishlist={removeFromWishlist}
+                        wishlist={wishlist}
+                        
                     />
                 )}
 
             </section>
+        )}
 
-            <hr className="border-border" />
+        {/* Wishlist */}
+        {activeTab === "wishlist" && (
+            <section className="flex flex-col gap-4">
 
-            {/* Checkout section */}
-            <section id="checkout" className="flex flex-col gap-4">
+                <h2>Your wishlist</h2>
+
+                <Wishlist
+                    products={wishlist}
+                    addToCart={addToCart}
+                    removeFromWishlist={removeFromWishlist}
+                />
+
+            </section>
+        )}
+
+        {/* Checkout */}
+        {activeTab === "checkout" && (
+            <section className="flex flex-col gap-4">
 
                 <div className="flex justify-between items-center">
+
                     <h2>Checkout</h2>
 
                     {cart.length > 0 && (
@@ -168,17 +231,12 @@ export default function Page() {
                             Clear cart
                         </button>
                     )}
+
                 </div>
 
                 <p className="text-secondary text-sm">
                     {cart.length} items
                 </p>
-
-                {cart.length === 0 && (
-                    <p className="bg-card border border-border rounded-xl p-8 text-center text-secondary">
-                        Your cart is empty.
-                    </p>
-                )}
 
                 <Checkout
                     products={cart}
@@ -187,7 +245,8 @@ export default function Page() {
                 />
 
             </section>
+        )}
 
-        </div>
-    )
+    </div>
+)
 }

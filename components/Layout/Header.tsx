@@ -16,6 +16,7 @@ export default function
                 <Link href='/'>Home</Link>
                 <Link href='/products'>Products</Link>
                 <Link href='/products/#checkout'>Checkout</Link>
+                <Link href='/wishlist'>Wishlist</Link>
             </nav>
         </div>
     </div>
