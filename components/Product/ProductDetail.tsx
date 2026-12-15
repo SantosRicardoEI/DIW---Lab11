@@ -1,45 +1,73 @@
-import React from 'react'
 import { BASE_URL } from '@/config/urls'
-import {Product} from '@/models/interface'
+import { Product } from '@/models/interface'
 
-export default function ProductDetail({ product, addToCart }: { product: Product, addToCart? : () => void }) {
-    // Render component
+export default function ProductDetail({
+    product,
+    addToCart
+}: {
+    product: Product,
+    addToCart?: () => void
+}) {
     return (
-        <div className="max-w-5xl mx-auto bg-card border border-border rounded-xl shadow-sm p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <article className="max-w-6xl mx-auto bg-card border border-border rounded-2xl shadow-sm p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-10">
 
-            <img
-                src={BASE_URL + product.image}
-                alt={product.title}
-                className="w-full h-80 object-contain"
-            />
+            {/* Product image */}
+            <div className="flex items-center justify-center bg-white rounded-xl border border-border p-8">
+                <img
+                    src={BASE_URL + product.image}
+                    alt={product.title}
+                    className="w-full h-72 md:h-96 object-contain"
+                />
+            </div>
 
-            <div className="flex flex-col gap-4">
+            {/* Product details */}
+            <div className="flex flex-col gap-5 justify-center">
 
-                <span className="bg-accent text-primary text-sm px-3 py-1 rounded-full self-start">
+                <span className="bg-accent text-primary text-xs px-3 py-1 rounded-full self-start">
                     {product.category}
                 </span>
 
-                <h1>{product.title}</h1>
+                <h1 className="text-3xl leading-tight">
+                    {product.title}
+                </h1>
 
-                <p className="text-secondary text-sm">
-                    <span className="text-rating">★</span> {product.rating.rate}
-                    {" "}({product.rating.count} avaliações)
-                </p>
+                <div className="flex items-center gap-2 text-sm">
+                    <span className="text-rating">★★★★★</span>
 
-                <p className="text-price text-3xl font-bold">
-                    {product.price} €
+                    <span className="font-medium">
+                        {product.rating.rate}
+                    </span>
+
+                    <span className="text-secondary">
+                        ({product.rating.count} reviews)
+                    </span>
+                </div>
+
+                <p className="text-price text-4xl font-bold">
+                    {Number(product.price).toFixed(2)} €
                 </p>
 
                 <hr className="border-border" />
 
-                <h3>Descrição</h3>
+                <section className="flex flex-col gap-2">
+                    <h3>Description</h3>
 
-                <p className="text-secondary leading-relaxed">
-                    {product.description}
-                </p>
+                    <p className="text-secondary leading-relaxed">
+                        {product.description}
+                    </p>
+                </section>
+
+                {addToCart && (
+                    <button
+                        className="btn-primary w-full mt-4"
+                        onClick={addToCart}
+                    >
+                        Add to cart
+                    </button>
+                )}
 
             </div>
 
-        </div>
+        </article>
     )
 }
