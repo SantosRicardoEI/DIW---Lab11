@@ -1,26 +1,169 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Cores gerais */
+  --background: #f7f7f4;
+  --foreground: #1c2523;
+  --card: #ffffff;
+
+  /* Layout */
+  --header: #1c2523;
+  --footer: #eef0eb;
+
+  /* Cores principais */
+  --primary: #047857;
+  --primary-hover: #065f46;
+  --primary-active: #064e3b;
+
+  /* Cores secundárias */
+  --secondary: #6b7280;
+  --border: #e5e7e2;
+  --accent: #d1fae5;
+
+  /* Produtos */
+  --price: #047857;
+  --rating: #f59e0b;
+  --discount: #dc2626;
+
+  /* Estados */
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #d97706;
+
+  --white: #ffffff;
+
+  /* Botões*/
+  --primary-soft: #d1fae5;
+  --primary-soft-hover: #a7f3d0;
+  --primary-soft-active: #6ee7b7;
+  --primary-border: #a7f3d0;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+
+  --color-header: var(--header);
+  --color-footer: var(--footer);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+
+  --color-secondary: var(--secondary);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+
+  --color-price: var(--price);
+  --color-rating: var(--rating);
+  --color-discount: var(--discount);
+
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+
+  --color-white: var(--white);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-hover: var(--primary-soft-hover);
+  --color-primary-soft-active: var(--primary-soft-active);
+  --color-primary-border: var(--primary-border);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  /* Página */
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: Arial, Helvetica, sans-serif;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Títulos */
+  h1 {
+    font-size: 2rem;
+    font-weight: bold;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: bold;
+  }
+
+  h4 {
+    font-size: 1rem;
+    font-weight: bold;
+  }
+
+  h5 {
+    font-size: 0.875rem;
+    font-weight: bold;
+  }
+
+  h6 {
+    font-size: 0.75rem;
+    font-weight: bold;
+  }
+
+  /* Botões */
+  button {
+    background-color: var(--primary-soft);
+    color: var(--primary);
+    padding: 10px 16px;
+    border: 1px solid var(--primary-border);
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  button:hover {
+    background-color: var(--primary-soft-hover);
+  }
+
+  button:active {
+    background-color: var(--primary-soft-active);
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Links */
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Campos de formulário */
+  input,
+  select,
+  textarea {
+    background-color: var(--card);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--secondary);
+  }
 }

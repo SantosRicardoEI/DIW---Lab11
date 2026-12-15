@@ -1,0 +1,5 @@
+export const BASE_URL = "https://deisishop.pw.deisi.ulusofona.pt"
+export const PRODUCTS_ENDPOINT = "/products"
+export const PRODUCT_ENDPOINT = "/products/"
+export const CATEGORIES_ENDPOINT = "/categories"
+export const BUY_ENDPOINT = "/buy"
