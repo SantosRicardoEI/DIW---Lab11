@@ -38,10 +38,6 @@ export default function ProductDetail({ product, addToCart }: { product: Product
                     {product.description}
                 </p>
 
-                <button className="mt-auto">
-                    Adicionar ao carrinho
-                </button>
-
             </div>
 
         </div>
