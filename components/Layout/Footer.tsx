@@ -1,9 +1,17 @@
-import React from 'react'
+import Image from 'next/image'
 
 export default function Footer() {
-  return (
-    <div className='bg-footer flex flex-row justify-center items-center w-full p-4 shrink-0'>
-        <p>Ricardo Santos - 2026</p>
-    </div>
-  )
+    return (
+        <footer className="grid grid-cols-3 items-center bg-footer w-full p-4 shrink-0">
+
+            <Image src="/deisi.png" alt="DEISI" width={50} height={50} />
+
+            <p className="text-center">
+                Ricardo Santos - 2026
+            </p>
+
+            <div />
+
+        </footer>
+    )
 }

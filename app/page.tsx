@@ -1,5 +1,6 @@
 import { TITLE, DESCRIPTION } from '@/config/strings'
 import Link from 'next/link'
+import ProductCarousel from '@/components/Product/ProductCaroussel'
 
 export default function Home() {
     return (
@@ -20,11 +21,14 @@ export default function Home() {
 
                 <Link
                     href="/products"
-                    className="bg-primary hover:bg-primary-hover rounded-lg px-6 py-3 transition-colors"
+                    className="btn-primary px-6 py-3"
                 >
                     Explore products →
                 </Link>
+            </section>
 
+            <section className="flex flex-col gap-6 py-6">
+                <ProductCarousel />
             </section>
         </div>
     )

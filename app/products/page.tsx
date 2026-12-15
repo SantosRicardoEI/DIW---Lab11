@@ -100,7 +100,7 @@ export default function Page() {
         </p>
         <ProductList products={filtered} addToCart={addToCart}/>
 
-        <h2>Checkout</h2>
+        <h2 id='checkout'>Checkout</h2>
         <p className="text-secondary text-sm">
             {cart.length} items
         </p>

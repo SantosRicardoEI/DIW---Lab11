@@ -20,7 +20,7 @@ export default function page() {
 
     // Render Page
     return (
-        <div>
+        <div className='flex flex-col gap-4'>
             <Link href='/products'>
                 <button>← Back to products</button>
             </Link>

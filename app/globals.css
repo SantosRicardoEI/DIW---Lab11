@@ -2,26 +2,26 @@
 
 :root {
   /* Cores gerais */
-  --background: #f7f7f4;
-  --foreground: #1c2523;
+  --background: #f7f5fa;
+  --foreground: #211c30;
   --card: #ffffff;
 
   /* Layout */
-  --header: #1c2523;
-  --footer: #eef0eb;
+  --header: #211c30;
+  --footer: #ede9f4;
 
   /* Cores principais */
-  --primary: #047857;
-  --primary-hover: #065f46;
-  --primary-active: #064e3b;
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --primary-active: #5b21b6;
 
   /* Cores secundárias */
-  --secondary: #6b7280;
-  --border: #e5e7e2;
-  --accent: #d1fae5;
+  --secondary: #726b80;
+  --border: #e5dfed;
+  --accent: #f5f3ff;
 
   /* Produtos */
-  --price: #047857;
+  --price: #7c3aed;
   --rating: #f59e0b;
   --discount: #dc2626;
 
@@ -29,14 +29,19 @@
   --success: #16a34a;
   --danger: #dc2626;
   --warning: #d97706;
-
   --white: #ffffff;
 
-  /* Botões*/
-  --primary-soft: #d1fae5;
-  --primary-soft-hover: #a7f3d0;
-  --primary-soft-active: #6ee7b7;
-  --primary-border: #a7f3d0;
+  /* Botões */
+  --primary-soft: #f5f3ff;
+  --primary-soft-hover: #ede9fe;
+  --primary-soft-active: #ddd6fe;
+  --primary-border: #ddd6fe;
+
+  /* Botões de remoção */
+  --danger-soft: #fef2f2;
+  --danger-soft-hover: #fee2e2;
+  --danger-soft-active: #fecaca;
+  --danger-border: #fecaca;
 }
 
 @theme inline {
@@ -72,12 +77,23 @@
   --color-primary-soft-hover: var(--primary-soft-hover);
   --color-primary-soft-active: var(--primary-soft-active);
   --color-primary-border: var(--primary-border);
+
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-soft-hover: var(--danger-soft-hover);
+  --color-danger-soft-active: var(--danger-soft-active);
+  --color-danger-border: var(--danger-border);
 }
 
 @layer base {
   /* Página */
   body {
-    background: var(--background);
+    background-color: var(--background);
+    background-image: url("/bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
     color: var(--foreground);
     font-family: Arial, Helvetica, sans-serif;
   }
@@ -165,5 +181,50 @@
   input::placeholder,
   textarea::placeholder {
     color: var(--secondary);
+  }
+}
+
+@keyframes carousel-slide {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.carousel-track {
+  animation: carousel-slide 40s linear infinite;
+}
+
+.carousel-track:hover,
+.carousel-track:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    animation: none;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white border border-primary
+           hover:bg-primary-hover active:bg-primary-active
+           rounded-lg px-4 py-2 transition-colors text-center;
+  }
+
+  .btn-secondary {
+    @apply bg-card text-foreground border border-border
+           hover:bg-background
+           rounded-lg px-4 py-2 transition-colors text-center;
+  }
+
+  .btn-danger {
+    @apply bg-danger-soft text-danger border border-danger-border
+           hover:bg-danger-soft-hover active:bg-danger-soft-active
+           rounded-lg px-4 py-2 transition-colors text-center;
   }
 }
