@@ -30,21 +30,34 @@ export default function ProductCard({
                 {product.price} €
             </p>
 
-            <Link href={`/products/${product.id}`} className="btn-secondary">
-                + Info
-            </Link>
+            <div className="flex gap-2">
 
-            {addToCart && (
-                <button onClick={() => addToCart(product)}>
-                    Add to cart
-                </button>
-            )}
+                <Link
+                    href={`/products/${product.id}`}
+                    className="btn-secondary flex-1 flex items-center justify-center text-sm px-2 whitespace-nowrap"
+                >
+                    + Info
+                </Link>
 
-            {removeFromCart && (
-                <button className="btn-danger" onClick={removeFromCart}>
-                    Remove from cart
-                </button>
-            )}
+                {addToCart && (
+                    <button
+                        className="flex-1 text-sm px-2 whitespace-nowrap"
+                        onClick={() => addToCart(product)}
+                    >
+                        Add to cart
+                    </button>
+                )}
+
+                {removeFromCart && (
+                    <button
+                        className="btn-danger flex-1 text-sm px-2"
+                        onClick={removeFromCart}
+                    >
+                        Remove
+                    </button>
+                )}
+
+            </div>
 
         </article>
     )

@@ -8,7 +8,7 @@
 
   /* Layout */
   --header: #211c30;
-  --footer: #ede9f4;
+  --footer: var(--header);
 
   /* Cores principais */
   --primary: #7c3aed;

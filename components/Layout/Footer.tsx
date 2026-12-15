@@ -2,11 +2,9 @@ import Image from 'next/image'
 
 export default function Footer() {
     return (
-        <footer className="grid grid-cols-3 items-center bg-footer w-full p-4 shrink-0">
+        <footer className="flex flex-row justify-center items-center bg-footer w-full p-4 shrink-0">
 
-            <Image src="/deisi.png" alt="DEISI" width={50} height={50} />
-
-            <p className="text-center">
+            <p className="text-center text-white">
                 Ricardo Santos - 2026
             </p>
 
